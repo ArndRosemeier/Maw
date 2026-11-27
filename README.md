@@ -29,6 +29,7 @@ Sources are in `src/`. They are plain scripts that share one scope, joined in th
 | `rules.js` | the rules: system generation, habitats, lanes, raids, the rival, end of turn |
 | `scene.js` | three.js renderer and shaders: giant, ring, moons, nebula |
 | `glue.js` | interface and world: panels, camera, input, the frame loop |
+| `fx.js` | rewards: growing habitats, particles, ships in flight, raid and seize scenes, banners |
 | `app.js` | title screen, sound, tutorial |
 | `tail.js` | start-up |
 
@@ -36,7 +37,7 @@ After a change run `python3 build.py`. It rewrites `index.html` (commit it) and 
 the same game as a page fragment for publishing elsewhere.
 
 `node tools/smoke.js` plays the whole tutorial in headless Chromium and fails on any page error.
-It needs `playwright`.
+It needs `playwright`; `SHOTS=<folder> node tools/smoke.js` also saves screenshots after every action.
 
 ## Audio
 

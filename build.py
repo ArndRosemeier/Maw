@@ -7,7 +7,7 @@ dist/game.html  the same game as a page fragment, for publishing as a Claude Art
 import os
 ROOT = os.path.dirname(os.path.abspath(__file__))
 THREE = "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"
-PARTS = ["pre.js", "rules.js", "scene.js", "glue.js", "app.js", "tail.js"]  # order matters: one shared scope
+PARTS = ["pre.js", "rules.js", "scene.js", "glue.js", "fx.js", "app.js", "tail.js"]  # order matters: one shared scope
 
 
 def read(name):

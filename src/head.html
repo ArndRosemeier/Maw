@@ -205,6 +205,29 @@ button.tb:hover{border-color:var(--accent);transform:translateX(5px);box-shadow:
 .hl{animation:hl 1.4s ease-in-out infinite!important;border-color:var(--accent)!important}
 @keyframes hl{0%,100%{box-shadow:0 0 0 0 rgba(241,220,174,.75)}50%{box-shadow:0 0 0 10px rgba(241,220,174,0)}}
 .ring.tut{border:2px solid var(--accent);animation:hl 1.4s ease-in-out infinite}
+/* rewards */
+.tile.pop{animation:tpop .55s cubic-bezier(.2,1.4,.4,1)}
+@keyframes tpop{0%{transform:scale(.4);box-shadow:0 0 0 0 rgba(241,220,174,.9)}60%{box-shadow:0 0 0 14px rgba(241,220,174,0)}100%{transform:none}}
+.r b{display:inline-block}
+.r.up b{animation:rup .7s}.r.down b{animation:rdown .7s}
+@keyframes rup{30%{transform:translateY(-4px) scale(1.18);color:var(--good)}}
+@keyframes rdown{30%{transform:translateY(3px) scale(.92);color:var(--bad)}}
+.inc{position:absolute;display:flex;gap:8px;padding:4px 10px;border-radius:14px;background:rgba(3,5,10,.55);transform:translateX(-50%);animation:inc 1.8s cubic-bezier(.2,.7,.3,1) both;white-space:nowrap}
+.inc .c{font-size:16px}
+@keyframes inc{0%{opacity:0;margin-top:14px}18%{opacity:1}70%{opacity:1}100%{opacity:0;margin-top:-34px}}
+.banner{position:absolute;left:50%;top:24%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:10px;pointer-events:none;opacity:0;transition:opacity .45s;z-index:4;text-align:center;width:min(92vw,720px)}
+.banner.on{opacity:1}
+.banner b{font-weight:300;font-size:clamp(28px,5vw,52px);letter-spacing:.3em;margin-right:-.3em;text-transform:uppercase;text-shadow:0 0 30px rgba(0,0,0,.9),0 0 8px rgba(0,0,0,.8)}
+.banner span{font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:var(--ink);text-shadow:0 0 10px #000,0 0 3px #000}
+.banner i{display:block;height:1px;width:0;background:linear-gradient(90deg,transparent,currentColor,transparent);transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.banner.on i{width:min(80vw,520px)}
+.banner.on b{animation:bin .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes bin{from{letter-spacing:.6em;margin-right:-.6em;opacity:0;filter:blur(8px)}}
+.banner.you{color:var(--you)}.banner.foe{color:var(--foe)}
+.stage.at-title .banner{display:none}
+#volpop{width:min(300px,calc(100vw - 32px));gap:4px}
+#volpop label{display:flex;align-items:center;gap:14px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
+#volpop label span{width:70px}
 /* end card */
 .eyebrow{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--dim)}
 .score{display:flex;align-items:baseline;gap:16px}
@@ -243,7 +266,7 @@ button.tb:hover{border-color:var(--accent);transform:translateX(5px);box-shadow:
       <div class="turn glass pill" data-tip="Current turn"><span>Turn</span><b id="turn">0</b></div>
       <button class="round glass" id="view" data-act="view" aria-label="Switch view" data-tip="Switch between the cinematic view and the plan view"></button>
       <button class="round glass" id="logbtn" data-act="log" aria-label="Event log" data-tip="Event log"></button>
-      <button class="round glass" id="mutebtn" data-act="mute" aria-label="Sound on or off" data-tip="Sound on or off"></button>
+      <button class="round glass" id="mutebtn" data-act="vol" aria-label="Sound volume" data-tip="Music and effects volume"></button>
       <button class="round glass" id="menubtn" data-act="menu" aria-label="Title screen" data-tip="Back to the title screen. Your game is kept."></button>
     </div>
     <div class="hud ml" id="upcoming"></div>
@@ -262,6 +285,8 @@ button.tb:hover{border-color:var(--accent);transform:translateX(5px);box-shadow:
     </div>
     <div class="toasts" id="toasts"></div>
     <div class="sheet glass" id="logsheet" hidden></div>
+    <div class="sheet glass" id="volpop" hidden></div>
+    <div class="banner" id="banner" aria-live="polite"></div>
     <div class="over" id="over" hidden></div>
     <div id="tip" class="glass"></div>
   </div>
@@ -271,7 +296,7 @@ button.tb:hover{border-color:var(--accent);transform:translateX(5px);box-shadow:
     <p class="tagl">One giant. Its moons. Take more than half.</p>
     <div class="begin" id="begin">Tap to begin</div>
     <nav class="tmenu" id="tmenu"></nav>
-    <span class="tver">Build 0.3</span>
+    <span class="tver">Build 0.4</span>
   </div>
   <div id="fade"></div>
 </div>

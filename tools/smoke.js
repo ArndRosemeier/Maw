@@ -27,6 +27,7 @@ const localThree = ['node_modules/three/build/three.min.js', '../node_modules/th
   await page.click('[data-act=tutorial]');
   await page.waitForTimeout(3000);
   let last = '', steps = 0, finished = false;
+  const SHOTS = process.env.SHOTS;   // set SHOTS=<folder> to save three screenshots after every action
   for (let k = 0; k < 90; k++) {
     const st = await page.evaluate(() => {
       const c = document.getElementById('coach'); if (c.hidden) return null;
@@ -41,7 +42,8 @@ const localThree = ['node_modules/three/build/three.min.js', '../node_modules/th
     else if (st.hl.some(h => /scrub/.test(h))) await page.evaluate(() => { const i = document.getElementById('preview'); i.value = 5; i.dispatchEvent(new Event('input', { bubbles: true })); });
     else if (st.hl.length) await page.evaluate(() => document.querySelector('.hl').click());
     else { console.log('stuck: the coach points at nothing'); break; }
-    await page.waitForTimeout(st.hl.includes('end') || st.ring ? 1500 : 450);
+    if (SHOTS) for (const [ms, tag] of [[280, 'a'], [650, 'b'], [900, 'c']]) { await page.waitForTimeout(ms); await page.screenshot({ path: path.join(SHOTS, String(k).padStart(2, '0') + tag + '.png'), timeout: 20000 }).catch(() => {}); }
+    else await page.waitForTimeout(st.hl.includes('end') || st.ring ? 1500 : 450);
   }
   const state = await page.evaluate(() => { const s = JSON.parse(localStorage.getItem('maw-game-v1')); return { turn: s.t, yours: s.habs.filter(h => h.owner === 0).length, rival: s.habs.filter(h => h.owner === 1).length }; });
   console.log(JSON.stringify(state), errors.length ? errors.slice(0, 5) : 'no page errors');
