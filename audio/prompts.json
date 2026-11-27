@@ -1,0 +1,19 @@
+{"music":{
+"title":["google/lyria-3-pro-preview","Cinematic science fiction main title theme, instrumental, no vocals. Slow, majestic and mysterious: a deep sustained low drone like a vast gas giant, warm analog synth pads, a simple memorable four-note motif on french horn and glassy bells, soft string swells, distant choir-like pad without words. Elegant, refined, awe and quiet menace. 70 bpm, builds gently to a restrained climax then settles. High quality film score."],
+"orbit1":["google/lyria-3-pro-preview","Calm ambient science fiction strategy game background music, instrumental, no vocals, no drums. Slow evolving warm synth pads, soft felt piano notes with long reverb, gentle glass bell arpeggio, deep sub drone, sense of drifting in orbit around a giant planet. Contemplative, elegant, unobtrusive, loopable, steady mood throughout, 60 bpm."],
+"orbit2":["google/lyria-3-pro-preview","Ambient science fiction strategy game background music, instrumental, no vocals. Quiet pulsing soft synth sequence, low strings, sparse harp-like plucks, subtle soft percussion ticks like instruments in a control room, slow harmonic movement with a hint of tension and resolve. Refined, focused, unobtrusive, steady mood throughout, 72 bpm."],
+"victory":["google/lyria-3-clip-preview","Short triumphant cinematic science fiction victory fanfare, instrumental, no vocals. Warm brass and strings rising to a bright noble chord with shimmering bells, then a calm satisfied resolution. Elegant, not bombastic."],
+"defeat":["google/lyria-3-clip-preview","Short sombre cinematic science fiction defeat music, instrumental, no vocals. Low strings and a lonely french horn descending, a cold synth drone, fading into silence. Dignified and melancholy."]},
+"sfx":{
+"click":"The sound of a single soft, precise, high quality interface click, a tiny glass tick, very short",
+"select":"The sound of a short soft futuristic interface chime, one gentle glassy note with a quick fade, when selecting an object",
+"build":"The sound of a futuristic module docking into place, a smooth short servo slide ending in a satisfying soft magnetic clunk and a tiny confirmation tone",
+"found":"The sound of a spacecraft engine burn heard from inside, a deep rising rumble that swells and resolves into a warm bright confirmation chord",
+"link":"The sound of an energy connection being established, a short smooth rising synth sweep ending in a soft bright ping",
+"unlink":"The sound of an energy connection powering down, a short soft descending synth sweep",
+"raid":"The sound of a distant muffled space explosion followed by a short electric crackle and a low alarm pulse",
+"alert":"The sound of a refined futuristic warning tone, two soft low urgent beeps",
+"turn":"The sound of a deep smooth whoosh like a huge planet turning, a low swell with a soft bell at the end, two seconds",
+"capture":"The sound of heavy airlock clamps locking onto a station, two deep metallic thuds followed by a rising power-up hum",
+"error":"The sound of a short soft low negative interface buzz, a muted double thud, denied",
+"start":"The sound of a deep cinematic boom with a long shimmering tail, like a film title hit"}}
