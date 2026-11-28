@@ -93,7 +93,7 @@ function mpos(i,t,v){const a=ang(i,t),r=S.moons[i].r;return (v||new THREE.Vector
 
 /* ---------- camera ---------- */
 const cam={th:-1.15,ph:1.02,d:1100,mode:'tilt',to:null};
-let tView=0,anim=null,armNew=false;
+let tView=0,anim=null,armNew=false,demoClock=0;
 function fitD(){return 430/(Math.tan(camera.fov*Math.PI/360)*Math.min(1,camera.aspect));}
 function tiltK(){return camera.aspect<1?1.02:0.78;}
 function setView(mode){cam.mode=mode;cam.to=mode==='plan'?{ph:0.02,d:fitD(),th:-Math.PI/2}:{ph:1.02,d:fitD()*tiltK(),th:cam.th};$('view').innerHTML=I(mode==='plan'?P.tilt:P.plan);}
@@ -269,7 +269,10 @@ const mid={};
 function frame(now){
   const time=(now-clock0)/1000;fxTick(time);titleTick(time);
   if(anim){const u=Math.min(1,(now-anim.t0)/anim.dur),e=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;tView=anim.a+(anim.b-anim.a)*e;if(u>=1){anim=null;tView=S.t;}}
-  const target=anim?tView:S.t+S.preview;if(!anim)tView+=(target-tView)*0.18;
+  // behind the title the moons glide at a steady pace instead of stepping turn by turn
+  if(demo){anim=null;const dt=Math.min(0.1,Math.max(0,time-demoClock));tView=Math.min(tView,S.t+0.5)+dt*Math.max(0.06,Math.min(0.7,(S.t-tView+0.5)*0.4));}
+  demoClock=time;
+  const target=anim?tView:S.t+S.preview;if(!anim&&!demo)tView+=(target-tView)*0.18;
   if(cam.to){const ck=cam.to.slow?0.016:0.07;cam.ph+=(cam.to.ph-cam.ph)*ck;cam.d+=(cam.to.d-cam.d)*ck;let dth=cam.to.th-cam.th;dth=Math.atan2(Math.sin(dth),Math.cos(dth));cam.th+=dth*ck;
     if(Math.abs(cam.to.ph-cam.ph)<0.002&&Math.abs(cam.to.d-cam.d)<1)cam.to=null;}
   camera.position.set(cam.d*Math.sin(cam.ph)*Math.cos(cam.th),cam.d*Math.cos(cam.ph),cam.d*Math.sin(cam.ph)*Math.sin(cam.th));{let f=FX.focus&&time<FX.focus.until&&mode==='play'?FX.focus:null;if(!f)FX.focus=null;
