@@ -60,7 +60,7 @@ function shake(a){FX.shake=Math.max(FX.shake,a);}
 
 /* ---------- banners: one line of ceremony for a milestone ---------- */
 function banner(title,sub,tone){FX.banners.push({title,sub,tone});if(!FX.bannerBusy)nextBanner();}
-function nextBanner(){const b=FX.banners.shift(),el=$('banner');if(!b){FX.bannerBusy=false;return;}FX.bannerBusy=true;
+function nextBanner(){if(mode!=='play')FX.banners.length=0;const b=FX.banners.shift(),el=$('banner');if(!b){FX.bannerBusy=false;return;}FX.bannerBusy=true;
   el.className='banner '+(b.tone||'you');el.innerHTML='<i></i><b>'+b.title+'</b><span>'+(b.sub||'')+'</span><i></i>';void el.offsetWidth;el.classList.add('on');
   const hex=b.tone==='foe'?0xff8f7a:0xf1dcae;wave(ZERO,hex,GIANT*1.05,440,1700,true,0.55);wave(ZERO,hex,GIANT*1.05,440,1700,true,0.3,260);
   sfx(b.tone==='foe'?'alert':'good');
@@ -184,13 +184,15 @@ function turnFx(snap){
   wave(ZERO,0xcfd8ea,GIANT*1.05,430,1300,true,0.28);
   const ev=[];
   for(const h of S.habs){const was=snap.habs.get(h.moon);
-    if(was===undefined&&h.owner===1){FX.hide.add(h.moon);const l=S.lanes.find(x=>x.owner===1&&(x.a===h.moon||x.b===h.moon));if(l)laneBorn.set(l,1e9);ev.push(d=>foundFx(h.moon,1,d));}
-    else if(was===0&&h.owner===1){FX.defer.add(h.moon);const from=partnerOf(h.moon,1);ev.push(d=>seizeFx(h.moon,1,from,d));}}
-  for(const l of S.lanes)if(l.owner===0&&l.raid>0&&!snap.raids.get(l)){laneHold.add(l);ev.push(d=>raidFx(l,1,d));}
+    const o=h.owner,side=o?'Coral':'Gold',nm=S.moons[h.moon].name;
+    if(was===undefined){FX.hide.add(h.moon);const l=S.lanes.find(x=>x.owner===o&&(x.a===h.moon||x.b===h.moon));if(l)laneBorn.set(l,1e9);ev.push(d=>{foundFx(h.moon,o,d);after(d,()=>news(side+' founds a habitat at '+nm));});}
+    else if(was!==o){FX.defer.add(h.moon);const from=partnerOf(h.moon,o);ev.push(d=>{seizeFx(h.moon,o,from,d);after(d,()=>news(side+' seizes '+nm+'. Scenes of mild outrage'));});}}
+  for(const l of S.lanes)if(l.raid>0&&!snap.raids.get(l)){laneHold.add(l);ev.push(d=>{raidFx(l,1-l.owner,d);after(d,()=>news((l.owner?'Gold':'Coral')+' raiders cut the lane from '+S.moons[l.a].name+' to '+S.moons[l.b].name));});}
   let t=1200;ev.forEach(f=>{f(t);t+=1500;});
   after(1150,incomeFx);
   after(t+200,milestones);
-  if(S.over&&!snap.over){FX.overHold=true;after(t+500,()=>finale(S.over.winner));}
+  if(S.over&&!snap.over){FX.overHold=true;const w=S.over.winner;after(t+500,()=>{finale(w);news((w?'Coral':'Gold')+' holds the system. Everyone else is asked to leave quietly');});}
+  return t;
 }
 function milestones(){
   if(!S.ms)S.ms={best:[moonCount(0,S.t),moonCount(1,S.t)],streak:S.streak.slice()};

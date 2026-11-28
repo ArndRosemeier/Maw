@@ -17,4 +17,5 @@ const MODS={
 const HOLD=3, OC=['#f1dcae','#ff8f7a'];
 const NAMES=['Cinder','Anvil','Tallow','Brine','Quarry','Rime','Gravel','Hoar','Sable','Wick','Flint','Cairn','Sleet','Ochre','Tarn','Husk'];
 let S, stars=[];
+let saved=null,demo=false;
 let mode='title',hasSave=false,gate=true,soundOpen=false,tutRing=null,tutMoon=null;

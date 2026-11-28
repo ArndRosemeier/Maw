@@ -169,29 +169,29 @@ function capture(h,o){
 }
 const PLAN=[[6,'extractor'],[4,'extractor'],[1,'extractor'],[0,'habitation'],[2,'habitation'],[9,'dock'],[10,'reactor'],[14,'extractor'],[11,'weapons']];
 const PLANB=[[3,'shield'],[7,'shield'],[15,'shield'],[6,'skimmer'],[4,'extractor'],[1,'extractor'],[0,'habitation'],[9,'dock']];
-function aiTurn(){
-  const R=S.ai;let orders=ORDERS;
+function aiTurn(o){
+  o=o===undefined?1:o;const R=resOf(o),e=1-o,who=o?'The rival':'Gold';let orders=ORDERS;
   for(let guard=0;guard<8&&orders>0;guard++){
-    const con=connectedAt(S.t,1);let done=false;
-    for(const h of S.habs){if(h.owner===0&&!captureCheck(h,1)){capture(h,1);done=true;break;}}
+    const con=connectedAt(S.t,o);let done=false;
+    for(const h of S.habs){if(h.owner===e&&!captureCheck(h,o)){capture(h,o);done=true;break;}}
     if(!done){
       let best=null;
-      S.moons.forEach((m,i)=>{if(habAt(i))return;const c=foundCost(i,1);if(!canPay(c,R))return;const f=launchFrom(i,S.t,con,1);if(!f)return;
-        const have=S.habs.filter(h=>h.owner===1&&S.moons[h.moon].type===m.type).length,score=(m.type==='rocky'?3:m.type==='volcanic'?2:1)-have*1.5-(m.belt?0.5:0);
+      S.moons.forEach((m,i)=>{if(habAt(i))return;const c=foundCost(i,o);if(!canPay(c,R))return;const f=launchFrom(i,S.t,con,o);if(!f)return;
+        const have=S.habs.filter(h=>h.owner===o&&S.moons[h.moon].type===m.type).length,score=(m.type==='rocky'?3:m.type==='volcanic'?2:1)-have*1.5-(m.belt?0.5:0);
         if(!best||score>best.score)best={i,score,c,f};});
-      if(best){pay(best.c,R);const g=Array(16).fill(null);g[5]='reactor';S.habs.push({moon:best.i,grid:g,owner:1,cut:0});S.lanes.push({a:best.f.h.moon,b:best.i,owner:1,raid:0});
-        log('The rival founds a habitat at '+S.moons[best.i].name+'.','warn');done=true;}
+      if(best){pay(best.c,R);const g=Array(16).fill(null);g[5]='reactor';S.habs.push({moon:best.i,grid:g,owner:o,cut:0});S.lanes.push({a:best.f.h.moon,b:best.i,owner:o,raid:0});
+        log(who+' founds a habitat at '+S.moons[best.i].name+'.',o?'warn':'');done=true;}
     }
-    if(!done&&S.t>=10&&R.vol>=9&&!S.lanes.some(x=>x.owner===0&&x.raid>0)){const l=S.lanes.find(x=>x.owner===0&&!raidCheck(x,1));if(l){raid(l,1);done=true;}}
+    if(!done&&S.t>=10&&R.vol>=9&&!S.lanes.some(x=>x.owner===e&&x.raid>0)){const l=S.lanes.find(x=>x.owner===e&&!raidCheck(x,o));if(l){raid(l,o);done=true;}}
     if(!done){
-      const mine=S.habs.filter(h=>h.owner===1&&con.has(h.moon)).sort((a,b)=>a.grid.filter(Boolean).length-b.grid.filter(Boolean).length);
+      const mine=S.habs.filter(h=>h.owner===o&&con.has(h.moon)).sort((a,b)=>a.grid.filter(Boolean).length-b.grid.filter(Boolean).length);
       for(const h of mine){const plan=S.moons[h.moon].belt?PLANB:PLAN,step=plan.find(p=>!h.grid[p[0]]);if(!step)continue;
         const c=MODS[step[1]].cost;if(!canPay(c,R))continue;pay(c,R);h.grid[step[0]]=step[1];done=true;break;}
     }
     if(!done){
-      const mine=S.habs.filter(h=>h.owner===1);
+      const mine=S.habs.filter(h=>h.owner===o);
       outer:for(const a of mine)for(const b of mine){if(a.moon>=b.moon||hasLane(a.moon,b.moon))continue;
-        if(dist(a.moon,b.moon,S.t)<=habRange(a)*0.8){S.lanes.push({a:a.moon,b:b.moon,owner:1,raid:0});done=true;break outer;}}
+        if(dist(a.moon,b.moon,S.t)<=habRange(a)*0.8){S.lanes.push({a:a.moon,b:b.moon,owner:o,raid:0});done=true;break outer;}}
     }
     if(!done)break;orders--;
   }

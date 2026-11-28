@@ -30,7 +30,8 @@ Sources are in `src/`. They are plain scripts that share one scope, joined in th
 | `scene.js` | three.js renderer and shaders: giant, ring, moons, nebula |
 | `glue.js` | interface and world: panels, camera, input, the frame loop |
 | `fx.js` | rewards: growing habitats, particles, ships in flight, raid and seize scenes, banners |
-| `app.js` | title screen, sound, tutorial |
+| `title.js` | the title screen's self-playing game and its toys: comets, couriers, bulletin, curiosities |
+| `app.js` | title menu, sound, tutorial |
 | `tail.js` | start-up |
 
 After a change run `python3 build.py`. It rewrites `index.html` (commit it) and `dist/game.html`,

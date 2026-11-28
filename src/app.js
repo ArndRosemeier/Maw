@@ -69,8 +69,8 @@ function renderTitle(){
   let s='';
   if(!gate&&mode==='title'){
     const b=(a,icon,name,sub,cls)=>'<button class="tb glass '+(cls||'')+'" data-act="'+a+'">'+I(icon)+'<span><b>'+name+'</b><small>'+sub+'</small></span></button>';
-    const cap=capOf(0),can=hasSave&&!S.over&&!!cap;
-    if(can)s+=b('continue',P.go,'Continue',(S.tut?'Tutorial, turn ':'Turn ')+S.t+' at '+S.moons[cap.moon].name,'first');
+    const cap=saved&&saved.habs.find(h=>h.owner===0),can=!!saved&&!saved.over&&!!cap;
+    if(can)s+=b('continue',P.go,'Continue',(saved.tut?'Tutorial, turn ':'Turn ')+saved.t+' at '+saved.moons[cap.moon].name,'first');
     s+=b('newgame',P.plan,'New game','A new moon system every time',can?'':'first');
     s+=b('tutorial',P.star,'Tutorial','A guided first game, about five minutes','');
     s+=b('sound',AU.set.mute?P.mute:P.sound,'Sound',AU.set.mute?'Muted':'Music and effects','');
@@ -82,7 +82,7 @@ function renderTitle(){
 }
 function showTitle(){mode='title';volOpen=false;stage.classList.add('at-title');S.sel=null;S.cell=null;S.preview=0;$('preview').value=0;$('logsheet').hidden=true;
   cam.to={ph:1.22,d:fitD()*(camera.aspect>1?0.52:0.85),th:cam.th};music('title');}
-function enterGame(){mode='play';hasSave=true;soundOpen=false;stage.classList.remove('at-title');setView('tilt');music('game');sfx('start');}
+function enterGame(){mode='play';hasSave=true;demo=false;clearFlyers();soundOpen=false;stage.classList.remove('at-title');setView('tilt');music('game');sfx('start');}
 function through(fn){const f=$('fade');f.classList.add('on');setTimeout(()=>{fn();render();f.classList.remove('on');},380);}
 
 /* ---------- tutorial: one fixed game, taught by doing ---------- */
